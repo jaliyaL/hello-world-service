@@ -19,7 +19,7 @@ func HelloWorldHandler(w http.ResponseWriter, r *http.Request) {
 	//get name parameter
 	name := strings.TrimSpace(r.URL.Query().Get("name"))
 
-	// validate name
+	// validate empty name
 	if name == "" {
 		w.WriteHeader(http.StatusBadRequest)
 		json.NewEncoder(w).Encode(Response{Error: "Invalid Input"})
